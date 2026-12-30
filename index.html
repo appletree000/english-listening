@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>영어듣기</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171a21" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="영어듣기">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="vHome" class="view on"><div class="wrap">
+  <h1>영어듣기</h1>
+  <div class="by">by. 사랑하는 아빠</div>
+  <div class="mut">들을 부분을 누르세요. 소리가 나오는 곳에 펜슬로 밑줄을 그으며 따라가면 끝난 뒤 결과가 나와요.</div>
+  <div id="say" role="status"></div>
+  <div id="syncline"></div>
+  <div id="chapters"><div class="card mut">불러오는 중…</div></div>
+
+  <h2>설정</h2>
+  <div class="card">
+    <div class="row">
+      <label>기본 속도 <select class="speed"></select></label>
+      <label>허용 오차 ±<select id="setTol"><option>0</option><option>1</option><option>2</option><option>3</option></select> 문장</label>
+      <label><input type="checkbox" id="setTouch"> 손가락으로도 긋기</label>
+    </div>
+    <div class="mut gap">허용 오차: 소리 나는 문장과 펜슬이 있는 문장이 이만큼 차이 나도 '맞음'으로 봅니다. 손가락 긋기를 켜면 화면 넘기기는 ▲▼ 버튼으로 합니다.</div>
+  </div>
+
+  <h2>펜슬 인식 테스트</h2>
+  <div class="card">
+    <canvas id="padTest"></canvas>
+    <div class="row between"><div>마지막 입력: <b id="ptype">없음</b> <span class="mut" id="pnote"></span></div><button id="padClear">그린 것 지우기</button></div>
+  </div>
+
+  <h2>기록</h2>
+  <div class="card">
+    <div id="hist" class="mut"></div>
+    <div class="row gap"><button id="histClear">기록 모두 지우기</button><button id="backup">기록 백업</button><button id="restore">백업에서 되살리기</button></div>
+    <div id="histAsk" class="ask" hidden></div>
+    <div class="mut gap">백업에는 점수 기록, 설정, 고친 시간이 담깁니다. 책 자료는 담기지 않습니다.</div>
+  </div>
+
+  <h2>자료</h2>
+  <div class="card">
+    <button id="pick" class="primary">자료 불러오기</button>
+    <div class="mut gap">챕터 파일(예: 2권_1장.json)을 고르세요. 여러 개를 한꺼번에 골라도 됩니다. 같은 챕터를 다시 넣으면 새것으로 바뀝니다.</div>
+    <div id="files"></div>
+    <div id="space" class="mut gap"></div>
+  </div>
+  <div id="syncmenu"></div>
+  <div class="mut foot">정답 시간은 음성 인식으로 문장마다 맞춘 값입니다. 어긋난 문장은 듣기 화면의 '부모용 시간 고치기'로 고칠 수 있습니다. <span id="ver"></span></div>
+</div></section>
+
+<section id="vPlay" class="view">
+  <!-- 왼손잡이가 긋다가 누르지 않게 왼쪽 끝에는 버튼을 두지 않는다. -->
+  <div class="bar">
+    <b id="pTitle"></b><span class="grow"></span>
+    <button id="pPlay" class="primary">▶ 듣기 시작</button><button id="pPause" aria-label="일시정지">⏸</button><button id="pDone">✔ 완료</button><button id="pBack">← 목록</button>
+    <span class="grow"></span>
+    <button id="fsDn">가−</button><button id="fsUp">가+</button>
+    <label class="mut">속도 <select class="speed"></select></label>
+    <button id="btnFix">부모용 시간 고치기</button>
+  </div>
+  <div id="fixBar" class="bar" hidden>
+    <span class="mut grow" id="fixInfo"></span>
+    <button id="fixM">시작 −0.3초</button><button id="fixP">시작 +0.3초</button><button id="fixPlay">▶ 다시 듣기</button><button id="fixReset">이 부분 초기화</button>
+  </div>
+  <div id="scroller"><div id="content"><div id="txt"></div><svg id="ink" aria-hidden="true"></svg></div></div>
+  <div class="bar bottom three">
+    <span></span>
+    <span class="mid"><button id="pBack10">−10초</button><button id="pgUp" aria-label="위로">▲</button><button id="pgDn" aria-label="아래로">▼</button></span>
+    <span id="pStat" class="mut"></span>
+  </div>
+  <div id="resBox" class="bar bottom"></div>
+</section>
+
+<div id="cd" aria-hidden="true" hidden></div>
+<audio id="aud" preload="auto"></audio>
+<input id="file" type="file" accept=".json,application/json" multiple hidden>
+<input id="file2" type="file" accept=".json,application/json" hidden>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
